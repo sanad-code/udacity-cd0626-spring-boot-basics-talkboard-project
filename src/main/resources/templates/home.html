@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <h1>TalkBoard</h1>
+    <p th:if="${userDisplayName}">Welcome, <span th:text="${userDisplayName}">name</span>.</p>
+    <p sec:authorize="hasRole('SPEAKER')">You can submit talks via the New Submission link.</p>
+    <p sec:authorize="hasRole('REVIEWER')">You can score talks via the Review Queue.</p>
+    <p sec:authorize="hasRole('CHAIR')">You can see the program at the Chair Dashboard.</p>
+</main>
+</body>
+</html>

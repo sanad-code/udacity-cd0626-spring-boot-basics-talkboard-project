@@ -1,0 +1,103 @@
+:root {
+    --color-primary:                 #017A9B;
+    --color-primary-deep:            #014052;
+    --color-primary-press:           #1D5174;
+    --color-primary-soft:            #2A77AA;
+    --color-primary-bg-subdued:      #E5EFF5;
+    --color-primary-bg-subdued-hover:#B2CEE0;
+    --color-brand-dark-900:          #0F2B3D;
+
+    --color-ink:           #11161A;
+    --color-ink-secondary: #0F2B3D;
+    --color-ink-mute:      #5B6770;
+    --color-ink-mute-2:    #6EA3C5;
+    --color-on-primary:    #FFFFFF;
+
+    --color-canvas:      #FFFFFF;
+    --color-canvas-soft: #F7F9FB;
+    --color-canvas-cool: #E5EFF5;
+
+    --color-hairline:       #D9E1E8;
+    --color-hairline-input: #B2CEE0;
+
+    --color-success:    #1E8A4A;
+    --color-success-bg: #E6F4EC;
+    --color-warning:    #B5651D;
+    --color-warning-bg: #FBEEDD;
+    --color-error:      #B33A3A;
+    --color-error-bg:   #FBE5E5;
+    --color-info:       #017A9B;
+    --color-info-bg:    #E5EFF5;
+
+    --color-shadow-blue: 15, 43, 61;
+
+    --font-family-sans: 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-family-mono: 'Source Code Pro', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --font-size-display-xxl: 56px;
+    --font-size-display-xl:  44px;
+    --font-size-display-lg:  32px;
+    --font-size-display-md:  26px;
+    --font-size-heading-lg:  22px;
+    --font-size-heading-md:  18px;
+    --font-size-heading-sm:  15px;
+    --font-size-body-lg:     17px;
+    --font-size-body-md:     15px;
+    --font-size-body-tabular:14px;
+    --font-size-button-md:   15px;
+    --font-size-button-sm:   13px;
+    --font-size-caption:     13px;
+    --font-size-micro:       12px;
+    --font-size-micro-cap:   11px;
+    --font-size-code-md:     14px;
+    --font-size-code-sm:     13px;
+
+    --font-weight-light:    300;
+    --font-weight-regular:  400;
+    --font-weight-medium:   500;
+    --font-weight-semibold: 600;
+    --font-weight-bold:     700;
+
+    --line-height-tight:    1.10;
+    --line-height-snug:     1.20;
+    --line-height-heading:  1.30;
+    --line-height-relaxed:  1.45;
+    --line-height-body:     1.55;
+    --line-height-button:   1.00;
+
+    --letter-spacing-display-xxl: -1.2px;
+    --letter-spacing-display-xl:  -0.8px;
+    --letter-spacing-display-lg:  -0.5px;
+    --letter-spacing-display-md:  -0.3px;
+    --letter-spacing-heading-lg:  -0.2px;
+    --letter-spacing-heading-md:  -0.1px;
+    --letter-spacing-tabular:     -0.2px;
+    --letter-spacing-micro-cap:    0.6px;
+
+    --space-xxs:  2px;
+    --space-xs:   4px;
+    --space-sm:   8px;
+    --space-md:  12px;
+    --space-lg:  16px;
+    --space-xl:  24px;
+    --space-xxl: 32px;
+    --space-huge:64px;
+
+    --radius-xs:   4px;
+    --radius-sm:   6px;
+    --radius-md:   8px;
+    --radius-lg:  12px;
+    --radius-xl:  16px;
+    --radius-pill: 9999px;
+
+    --shadow-level-1: 0 1px 3px rgba(var(--color-shadow-blue), 0.06);
+    --shadow-level-2: 0 1px 3px rgba(var(--color-shadow-blue), 0.06),
+                      0 8px 24px rgba(var(--color-shadow-blue), 0.04);
+
+    --content-width-narrow: 960px;
+    --content-width-wide:  1200px;
+
+    --motion-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-duration-quick: 120ms;
+    --motion-duration-base:  200ms;
+}

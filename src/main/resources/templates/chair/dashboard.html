@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <h1>Chair Dashboard</h1>
+
+    <div class="card card--cool chair-intro">
+        <h2>Program-review snapshot</h2>
+        <p>
+            As program chair, you see Submissions awaiting your action. Promote a Submitted
+            talk to put it in front of reviewers; once it is under review, accept or reject
+            the talk based on the aggregated reviewer scores.
+        </p>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert--success" role="status" th:text="${successMessage}">
+        Action complete.
+    </div>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Avg Score</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${submissions}">
+            <td th:text="${s.title}"></td>
+            <td th:text="${s.talkType}"></td>
+            <td>
+                <span th:if="${s.status.name() == 'DRAFT'}"
+                      class="badge badge--draft">Draft</span>
+                <span th:if="${s.status.name() == 'SUBMITTED'}"
+                      class="badge badge--submitted">Submitted</span>
+                <span th:if="${s.status.name() == 'UNDER_REVIEW'}"
+                      class="badge badge--under-review">Under review</span>
+                <span th:if="${s.status.name() == 'ACCEPTED'}"
+                      class="badge badge--accepted">Accepted</span>
+                <span th:if="${s.status.name() == 'REJECTED'}"
+                      class="badge badge--rejected">Rejected</span>
+                <span th:if="${s.status.name() == 'WITHDRAWN'}"
+                      class="badge badge--withdrawn">Withdrawn</span>
+            </td>
+            <td th:text="${#numbers.formatDecimal(aggregates[s.id], 1, 2)}"></td>
+            <td>
+                <form th:if="${s.status.name() == 'SUBMITTED'}"
+                      th:action="@{|/chair/${s.id}/promote|}"
+                      method="post"
+                      style="display: inline;">
+                    <button type="submit" class="btn">Promote to review</button>
+                </form>
+
+                <form th:if="${s.status.name() == 'UNDER_REVIEW'}"
+                      th:action="@{|/chair/${s.id}/accept|}"
+                      method="post"
+                      style="display: inline;">
+                    <button type="submit" class="btn">Accept</button>
+                </form>
+
+                <form th:if="${s.status.name() == 'UNDER_REVIEW'}"
+                      th:action="@{|/chair/${s.id}/reject|}"
+                      method="post"
+                      style="display: inline;">
+                    <button type="submit" class="btn btn--ghost">Reject</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

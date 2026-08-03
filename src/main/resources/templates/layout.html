@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle} ?: 'TalkBoard'">TalkBoard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap"/>
+
+    <link rel="stylesheet" th:href="@{/css/tokens.css}" href="/css/tokens.css"/>
+    <link rel="stylesheet" th:href="@{/css/talkboard.css}" href="/css/talkboard.css"/>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/submissions/new}" sec:authorize="hasRole('SPEAKER')">New Submission</a>
+        <a th:href="@{/submissions/mine}" sec:authorize="hasRole('SPEAKER')">My Submissions</a>
+        <a th:href="@{/reviews/queue}" sec:authorize="hasRole('REVIEWER')">Review Queue</a>
+        <a th:href="@{/reviews/mine}" sec:authorize="hasRole('REVIEWER')">My Reviews</a>
+        <a th:href="@{/chair}" sec:authorize="hasRole('CHAIR')">Chair Dashboard</a>
+        <form th:action="@{/logout}" method="post" style="display:inline" sec:authorize="isAuthenticated()">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+    <main th:insert="${content}">page content goes here</main>
+</body>
+</html>

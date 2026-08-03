@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <h1>My reviews</h1>
+
+    <div th:if="${successMessage}" class="alert alert--success" role="status" th:text="${successMessage}">
+        Action complete.
+    </div>
+
+    <p th:if="${#lists.isEmpty(reviews)}" class="empty-state">
+        You have not reviewed any talks yet.
+        <a th:href="@{/reviews/queue}">Open the review queue</a>.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(reviews)}" class="data-table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Reviewed</th>
+            <th>Novelty</th>
+            <th>Clarity</th>
+            <th>Relevance</th>
+            <th>Comment</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${reviews}" th:with="sub=${submissionsById.get(r.submissionId)}">
+            <td th:text="${sub != null ? sub.title : '(submission missing)'}">Talk title</td>
+            <td th:text="${sub != null ? sub.talkType : ''}">TALK</td>
+            <td th:text="${#temporals.format(r.submittedAt, 'd MMM yyyy, HH:mm z', 'UTC')}">20 May 2026, 14:00 UTC</td>
+            <td th:text="${r.noveltyScore}">5</td>
+            <td th:text="${r.clarityScore}">5</td>
+            <td th:text="${r.relevanceScore}">5</td>
+            <td th:text="${r.comment} ?: '(no comment)'">Comment text</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

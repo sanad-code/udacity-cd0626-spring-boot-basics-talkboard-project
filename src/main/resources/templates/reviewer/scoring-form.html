@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <h1>Score Submission</h1>
+    <form th:action="@{|/reviews/score/${submissionId}|}" th:object="${reviewForm}" method="post">
+        <div>
+            <label for="noveltyScore">Novelty (1-5)</label>
+            <input type="number" id="noveltyScore" th:field="*{noveltyScore}" min="1" max="5"/>
+            <span class="error" th:if="${#fields.hasErrors('noveltyScore')}" th:errors="*{noveltyScore}">err</span>
+        </div>
+        <div>
+            <label for="clarityScore">Clarity (1-5)</label>
+            <input type="number" id="clarityScore" th:field="*{clarityScore}" min="1" max="5"/>
+            <span class="error" th:if="${#fields.hasErrors('clarityScore')}" th:errors="*{clarityScore}">err</span>
+        </div>
+        <div>
+            <label for="relevanceScore">Relevance (1-5)</label>
+            <!-- LEARNER_TODO (Step 5.6): Bind this input to the form's relevanceScore field
+                                         and add a sibling th:errors span so validation errors render.
+                                         See the noveltyScore or clarityScore inputs above for the th:field + th:errors pattern. -->
+            <input type="number" id="relevanceScore" th:field="*{relevanceScore}" min="1" max="5"/>
+            <span class="error" th:if="${#fields.hasErrors('relevanceScore')}" th:errors="*{relevanceScore}">err</span>
+        </div>
+        <div>
+            <label for="comment">Comment</label>
+            <!-- LEARNER_TODO (Step 5.7): Bind this textarea to the form's comment field
+                                         and add a sibling th:errors span so validation errors render.
+                                         See the noveltyScore input above for the th:field + th:errors pattern. -->
+            <textarea id="comment" rows="3" th:field="*{comment}"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}">err</span>
+        </div>
+        <button type="submit">Submit Score</button>
+    </form>
+</main>
+</body>
+</html>

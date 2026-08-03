@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <div class="card card--elevated login-card">
+        <h1>Sign in to TalkBoard</h1>
+        <p>Enter your TalkBoard credentials to manage submissions, score talks, or review the program.</p>
+
+        <div th:if="${param.error}" class="alert alert--error" role="alert">
+            Invalid username or password. Please try again.
+        </div>
+
+        <div th:if="${param.logout}" class="alert alert--success" role="status">
+            You have been signed out.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="login-form">
+            <div>
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" required autofocus/>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required/>
+            </div>
+            <div class="login-actions">
+                <button type="submit">Sign in</button>
+            </div>
+        </form>
+
+        <div class="login-hint">
+            <p>Demo accounts (password for all: <code>password123</code>):</p>
+            <ul>
+                <li><code>alice.speaker</code> — Speaker</li>
+                <li><code>carol.reviewer</code> — Reviewer</li>
+                <li><code>eve.chair</code> — Chair</li>
+                <li><code>fran.dual</code> — Speaker + Reviewer (for the dual-role + anti-self-review demo)</li>
+            </ul>
+        </div>
+    </div>
+</main>
+</body>
+</html>

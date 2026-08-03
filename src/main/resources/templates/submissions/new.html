@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <h1>New Submission</h1>
+
+    <form th:action="@{/submissions}" th:object="${submissionForm}" method="post">
+        <div>
+            <label for="title">Title</label>
+            <input type="text" id="title" th:field="*{title}"/>
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">err</span>
+        </div>
+        <div>
+            <label for="abstractText">Abstract</label>
+            <!-- LEARNER_TODO (Step 4.4): Bind this textarea to the form's abstractText field
+                                         and add a sibling th:errors span so validation errors render.
+                                         See the title input above for the th:field + th:errors pattern. -->
+            <textarea id="abstractText" rows="6" th:field="*{abstractText}"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('abstractText')}" th:errors="*{abstractText}">err</span>
+        </div>
+        <div>
+            <label for="talkType">Type</label>
+            <!-- LEARNER_TODO (Step 4.5): Bind this select to the form's talkType field
+                                         and add a sibling th:errors span so validation errors render.
+                                         See the title input above for the th:field + th:errors pattern. -->
+            <select id="talkType" th:field="*{talkType}">
+                <option th:value="${null}">- choose -</option>
+                <option th:each="t : ${talkTypes}" th:value="${t}" th:text="${t}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('talkType')}" th:errors="*{talkType}">err</span>
+        </div>
+        <button type="submit" th:formaction="@{/submissions}">Submit</button>
+        <button type="submit" th:formaction="@{/submissions/drafts}" class="btn btn--ghost">Save as draft</button>
+    </form>
+</main>
+</body>
+</html>

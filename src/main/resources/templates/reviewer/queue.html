@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::main})}">
+<body>
+<main>
+    <h1>Review Queue</h1>
+
+    <div th:if="${successMessage}" class="alert alert--success" role="status" th:text="${successMessage}">
+        Review submitted.
+    </div>
+
+    <p th:if="${#lists.isEmpty(submissions)}" class="empty-state">
+        No talks awaiting your review right now.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(submissions)}" class="data-table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Anonymised abstract</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${submissions}">
+            <td th:text="${s.title}">Talk title</td>
+            <td th:text="${s.talkType}">TALK</td>
+            <!-- LEARNER_TODO (Step 5.5): Bind this cell's text to the submission's anonymised abstract.
+                                         See the title or talkType cells above for the th:text binding pattern. -->
+            <td th:text="${s.anonymisedAbstract}"></td>
+            <td>
+                <span th:if="${reviewedSubmissionIds != null and reviewedSubmissionIds.contains(s.id)}"
+                      class="badge badge--reviewed">Reviewed</span>
+                <a th:unless="${reviewedSubmissionIds != null and reviewedSubmissionIds.contains(s.id)}"
+                   th:href="@{|/reviews/score/${s.id}|}" class="btn">Score</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
